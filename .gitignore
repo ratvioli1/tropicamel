@@ -1,3 +1,5 @@
-*/build/
+build/
 /screen/simulator/build/
 .pio
+.cache/
+compile_commands.json

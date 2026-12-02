@@ -6,10 +6,13 @@
 #include "Assets.h"
 #include "FontBitmap.h"
 
+#include <gfx/gooColor.h>
+
 // TODO: Move to goo::Color definitions
-static constexpr u32 White    = 0xffffff;
-static constexpr u32 Black    = 0x000000;
-static constexpr u32 colors[] = {0xe00000, 0x0060e0, 0x00a040, 0xf0ce00};
+static constexpr u32 White    = goo::Color3<u8>{255, 255, 255};
+static constexpr u32 Black    = goo::Color3<u8>{0, 0, 0};
+static constexpr u32 colors[] = {goo::Color3<u8>{224, 0, 0}, goo::Color3<u8>{0, 97, 224},
+                                 goo::Color3<u8>{0, 160, 64}, goo::Color3<u8>{240, 208, 0}};
 
 // TODO: Intend for more than two days
 static constexpr const char* dayImages[] = {"day_1", "day_2"};

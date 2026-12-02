@@ -1,5 +1,6 @@
 # Based on https://github.com/Forairaaaaa/LGFX_Simulator_SDL
 cmake_minimum_required(VERSION 3.16)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 project(tropicamel_simulator LANGUAGES C CXX ASM)
 
 include(FetchContent)

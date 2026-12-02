@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 project(tropicamel LANGUAGES CXX)
 
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../lib/goo" goo)
