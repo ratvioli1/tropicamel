@@ -1,6 +1,70 @@
 # Tropicamel
 
+![Logo](images/logo_white.png)
+
 A living board game. This README is also a living document if that's interesting to you. Expect this file to change a lot per-submission, I'm even about to continue working on it after submitting right now.
+
+### Requirements
+
+- Linux
+- For uploading to the board, your user must be in the `dialout` group.
+
+```sh
+sudo apt install build-essential cmake git libsdl2-dev pipx
+pipx install platformio
+pipx ensurepath # maybe restart your shell just in case
+```
+
+### Simulator
+
+To build from the repository root:
+
+```sh
+make -C screen/simulator
+```
+
+The resulting simulator executable will be at:
+
+```sh
+screen/simulator/build/tropicamel-simulator
+```
+
+The SDL launcher is adapted from [Forairaaaaa/LGFX_Simulator_SDL](https://github.com/Forairaaaaa/LGFX_Simulator_SDL).
+
+Controls:
+- Click the buttons on the screen
+- Press space to simulate the turn button
+- 1-9 and 0 toggle the Hall effect spaces in map order
+- A to acknowledge a desync
+
+### CrowPanel and Oz64
+
+```sh
+pio run -d screen/crowpanel/game -t upload
+cmake -S game -B game/build # TODO: move this to a Makefile
+cmake --build game/build
+game/build/tropicamel --panel /dev/ttyUSB0 --button /dev/ttyACM0
+```
+
+The screen plugged into the Oz64 is probably on /dev/ttyUSB0 but might differ if you're not running on the dev board. If `--button` is omitted, typing `press` in the terminal simulates it.
+
+Arguments:
+- `--panel <device>`: Specify screen device
+- `--button <device>`: Optional; use the actual turn button that I don't have in hand rn.
+- `--sim`: Simulate the game in the terminal
+- `--board`: Change map from the included one for testing
+
+Execution examples:
+- `hall mall 1`: toggle something on this space on
+- `hall mall 0`: toggle something on this space off
+- `ack`: clears desync warning
+- `start 2`: starts the second player
+
+TODO: The physical red button needs to work!!
+
+### Board and turns
+
+[`game/board.csv`](game/board.csv) is the exported game board from my spreadsheet. No you cannot see it. Muahahaha. It's in Google Spreadsheets, just ask.
 
 ## Game Loop
 
@@ -70,8 +134,9 @@ Parts:
 
 - [x] **Oct 30:** Order prototype parts.
 - [x] **Nov 6:** Get the 7-inch display working with USB serial from the Oz64, read touchscreen input, and start the C++ game loop.
-- [ ] **Nov 13:** Make a paper board playable with basic rules. Test a Hall sensor and demonstrate one reactive space and both existing OLEDs. Document the motor power plan and try the turn button, lighting, or a moving mechanism if I have time.
+- [ ] **Nov 13:** Make a paper board playable with basic rules. Test a Hall sensor on its own and demonstrate both existing OLEDs. Document the motor power plan and try the turn button, lighting, or a moving mechanism if I have time.
 - [ ] **Nov 18:** Complete the turn button chassis.
-- [ ] **Nov 22:** Integrate a playable physical board with 2–4 reactive spaces and prototype the ship and one city lift.
+- [ ] **Nov 22:** Prototype the ship and one city lift.
 - [ ] **Dec 6:** Integrate remaining motion if prototypes work. Make startup, homing, reset and shutdown reliable and secure wiring.
+- [ ] **Dec 8:** Integrate the physical turn button and Hall effect sensors into the game, with reactive spaces on the playable board.
 - [ ] **Dec 13:** Playtest, fix the most disruptive problems, and prepare my presentation.

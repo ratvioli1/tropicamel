@@ -1,26 +1,42 @@
 # Status
 
-I have my screen working in a nice state. My screen has its own ESP32-S3 to do the actual display stuff and my board can interact with it over USB serial.
+I spent a lot of this week on the game code itself. It does more than just loop now. I also made a logo, created an icon for each location, and started working on the images for the screen in the middle of the board.
 
-`screen/crowpanel/read-serial`: Screen demo that reads strings sent through serial and prints them to the screen. It works with strings sent from both my desktop and my dev board.
+### Logo
 
-`screen/crowpanel/touchscreen`: Screen demo that reads the touch controller and prints the X and Y coordinates of where you touch the screen.
+![Tropicamel logo](images/logo.png)
 
-I also started typing out code for the game itself, though it doesn't do anything except loop right now. I also spent some time to clean up the repo structure.
+### Location icons
 
-My desk was extremely messy when I took photos and I refuse to poison the water by uploading them here. If you want proof of the screen or anything working then ask me and I can provide images or show you.
+![Icons for home, mall, ship, city, and factory](images/icons.png)
+
+### WIP center screen images
+
+![Art for the center screen](images/screen-images-wip.png)
+
+## What's left
+
+I have separate sketches for reading a Hall effect sensor and the turn button, but neither is integrated into the physical game yet. I'm hoping to have both wired up and feeding the game by December 8th.
+
+I've only run the game code on my host so far. I haven't tested it on the Oz64 or run the new game screen on the actual CrowPanel. The serial and touchscreen demos were run on the CrowPanel, at least.
 
 ## Ownership
 
 Oz64: The main core owns the game loop and the tiny core will own everything interfacing with GPIO pins. Main core code is in `game/` and builds to an executable.
 
-The CrowPanel's ESP32-S3: Owns the interface it displays, and the Oz64 main core will send the game state to it. I don't have anything planned where the touchscreen can update the game itself, but it is possible. Screen code goes in `screen/crowpanel/`.
+The CrowPanel's ESP32-S3: Owns what it displays. The Oz64 main core sends it the game state over USB serial, and the touchscreen sends back the player count when you hit Start. Screen code goes in `screen/crowpanel/`.
 
-Turn button: Connected to an ESP32-C3 and will connect to the board over WiFi. If I can't broadcast a network on the Oz64, somehow get BLE working.
+Turn button: The ESP32-C3 sketch prints `Pressed` over serial, and the game knows how to read that. I haven't hooked the physical button up to the game or gotten the wireless part working yet.
 
 ## Code
 
-My screen demos are in `screen/crowpanel/`. I'm using PlatformIO, which plays nicer with VSCode compared to any sort of Arduino IDE integration.
+`game/` loads a map from `board.csv`, including which spaces connect and which ones have Hall effect sensors. The game tracks where each player is, starts and ends turns, and advances the day once everyone has gone. If you skip a sensed space or land somewhere you shouldn't, it (hopefully) warns you by saying `DESYNC`.
+
+`screen/crowpanel/game` has the actual game screen now. The lobby shows the logo and lets you pick 2–4 players. Once you start playing, it shows the day art with the day number and uses the border color to tell you whose turn it is. The game sends the screen updates over serial so the display doesn't have to know the rules.
+
+`screen/simulator` runs the same game and screen code on my desktop. I can click through the lobby, hit Space instead of the big red button, and use the number keys to simulate players being on spaces instead of moving a magnet around the board. The game executable also has a `--sim` mode that I was using before I found [LGFX_Simulator_SDL](https://github.com/Forairaaaaa/LGFX_Simulator_SDL).
+
+The older serial and touchscreen demos are still in `screen/crowpanel/`. I'm using PlatformIO, which plays nicer with VSCode compared to any sort of Arduino IDE integration.
 
 For my own reference, in a folder with `platformio.ini`, these commands are useful:
 

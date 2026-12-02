@@ -1,0 +1,8 @@
+ASSET(logo_white)
+ASSET(day_1)
+ASSET(day_2)
+ASSET(auction_starting)
+ASSET(auction_starting_1)
+ASSET(auction_starting_2)
+ASSET(auction_starting_3)
+ASSET(stop_playing)

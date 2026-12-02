@@ -1,0 +1,17 @@
+id,location,sensor,next,x,y
+home,home,Hall,chance_1,0,0
+chance_1,home,,home_2,4,0
+home_2,home,Hall,mall,8,0
+mall,mall,Hall,event_1,12,0
+event_1,mall,,mall_2,16,0
+mall_2,mall,Hall,ship,16,5
+ship,ship,Hall,chance_2,16,10
+chance_2,ship,,ship_2,16,15
+ship_2,ship,Hall,city,16,20
+city,city,Hall,event_2,12,20
+event_2,city,,city_2,8,20
+city_2,city,Hall,factory,4,20
+factory,factory,Hall,chance_3,0,20
+chance_3,factory,,factory_2,0,15
+factory_2,factory,Hall,home_3,0,10
+home_3,home,,home,0,5

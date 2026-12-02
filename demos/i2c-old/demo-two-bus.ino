@@ -238,7 +238,7 @@ void setup() {
 
 void loop() {
     static int previous = -1;
-    int current = get_a28();
+    int current         = get_a28();
 
     if (current != previous) {
         if (current != 0) {
