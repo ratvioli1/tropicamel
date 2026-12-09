@@ -6,6 +6,17 @@ The Arcade connectors I got can cleanly connect to ports, so it's easier
 to make a port act as ground in software than add two more wires.
 */
 
+/*
+  Should the button be a WiFi server or client?
+  Pros of server:
+    - Doesn't need to know board IP
+    - Board connects to button instead of button connecting to board
+    - Can reuse button for other things
+  Cons of server:
+    - More code
+    - Still doesn't tell you if button is connected to WiFi
+*/
+
 const int ground      = D0;  // COM
 const int switchInput = D1;  // NO
 
