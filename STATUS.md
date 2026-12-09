@@ -1,6 +1,16 @@
 # Status
 
-I spent a lot of this week on the game code itself. It does more than just loop now. I also made a logo, created an icon for each location, and started working on the images for the screen in the middle of the board.
+## Week of December 8
+
+I got Tropicamel running on the Oz64 and the game screen running on the actual 7-inch CrowPanel. I tested a Hall effect sensor on its own, but it isn't hooked up to the game yet. I'm not using the two small OLEDs on the board anymore.
+
+I finally started 3D printing! I still don't have a playable physical board, on paper or on canvas, and I haven't laser-cut anything yet. That's next. [`prints-and-cuts.blend`](prints-and-cuts.blend) has all the parts for both, and I exported the printable parts to [`prints/`](prints/). I took [photos of the parts](images/parts/).
+
+I also made a prototype of the city lift in [`city-lift.blend`](city-lift.blend), but I'm scrapping the lift for this build so I can get the rest of the board together. If I have time, I'll bring it back.
+
+## Art from last week
+
+Last week I made the logo and location icons and started the art for the center screen.
 
 ### Logo
 
@@ -16,9 +26,10 @@ I spent a lot of this week on the game code itself. It does more than just loop 
 
 ## What's left
 
-I have separate sketches for reading a Hall effect sensor and the turn button, but neither is integrated into the physical game yet. I'm hoping to have both wired up and feeding the game by December 8th.
-
-I've only run the game code on my host so far. I haven't tested it on the Oz64 or run the new game screen on the actual CrowPanel. The serial and touchscreen demos were run on the CrowPanel, at least.
+- Finish printing, laser-cut the parts, and assemble a playable board.
+- Hook the Hall sensors up to the game.
+- Finish the turn-button code. The physical red button works on its own, but I forgot to buy a battery pack. I ordered one and it's on the way.
+- Implement more of the actual gameplay and playtest. Running the game and screen on their boards isn't the same as playing a full game yet.
 
 ## Ownership
 
@@ -26,7 +37,7 @@ Oz64: The main core owns the game loop and the tiny core will own everything int
 
 The CrowPanel's ESP32-S3: Owns what it displays. The Oz64 main core sends it the game state over USB serial, and the touchscreen sends back the player count when you hit Start. Screen code goes in `screen/crowpanel/`.
 
-Turn button: The ESP32-C3 sketch prints `Pressed` over serial, and the game knows how to read that. I haven't hooked the physical button up to the game or gotten the wireless part working yet.
+Turn button: The USB test sketch in `button/turn_button/` prints `Pressed`, which the game can read over serial. The Wi-Fi experiment in the root `main.cpp` tries a connection but doesn't send button presses. I still need to write that part and hook it up to the game.
 
 ## Code
 

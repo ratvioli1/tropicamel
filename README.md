@@ -4,6 +4,12 @@
 
 A living board game. This README is also a living document if that's interesting to you. Expect this file to change a lot per-submission, I'm even about to continue working on it after submitting right now.
 
+The game runs on the Oz64 and the game UI runs on the 7-inch CrowPanel. I've started 3D printing, but there isn't a playable physical board yet, not even a paper one. See [STATUS.md](STATUS.md) for this week's progress.
+
+## Running the game
+
+The [game loop](#game-loop) describes the rules I'm aiming for. The code tracks players, spaces, turns, and days; there's still more gameplay to implement.
+
 ### Requirements
 
 - Linux
@@ -41,16 +47,15 @@ Controls:
 
 ```sh
 pio run -d screen/crowpanel/game -t upload
-cmake -S game -B game/build # TODO: move this to a Makefile
-cmake --build game/build
-game/build/tropicamel --panel /dev/ttyUSB0 --button /dev/ttyACM0
+make -C game
+game/build/tropicamel --panel /dev/ttyUSB0
 ```
 
-The screen plugged into the Oz64 is probably on /dev/ttyUSB0 but might differ if you're not running on the dev board. If `--button` is omitted, typing `press` in the terminal simulates it.
+The screen plugged into the Oz64 is probably on `/dev/ttyUSB0`, but the device name can vary. With no `--button`, type `press` in the terminal to simulate a turn-button press.
 
 Arguments:
 - `--panel <device>`: Specify screen device
-- `--button <device>`: Optional; use the actual turn button that I don't have in hand rn.
+- `--button <device>`: Optional; read `Pressed` events from a wired serial device. This doesn't connect the wireless button.
 - `--sim`: Simulate the game in the terminal
 - `--board`: Change map from the included one for testing
 
@@ -59,8 +64,6 @@ Execution examples:
 - `hall mall 0`: toggle something on this space off
 - `ack`: clears desync warning
 - `start 2`: starts the second player
-
-TODO: The physical red button needs to work!!
 
 ### Board and turns
 
@@ -92,7 +95,7 @@ While you're on the ship, you can sell items that are requested by companies, li
 
 ### City
 
-Changes throughout the game. At the start of the game, the city isn't very developed, but more buildings start to pop up. My idea for this are 4 city states, the first being no city and the last being a full city. Each state-delta is a different height so when resting, the top of the city is flat to the board. It'd be pretty small, and state deltas are culmulative. I have an idea on how to get this to work with a linear or rotational servo motor and I want to test it with a rotational one from D&M 401 first.
+The city is meant to develop over the course of the game, from empty to full. I'm cutting the motorized lift from this build to save time; the city is still a location in the game.
 
 ### Factory
 
@@ -100,7 +103,9 @@ Where you passively gain income. Some cards are factory cards, it means that the
 
 ## Physical design and parts
 
-The Oz64 is already running Linux on the main core and Arduino sketches on the small core. I have I2C OLEDs working if I want to incorporate those. I also have the CrowPanel working.
+The Oz64 runs Linux on the main core and Arduino sketches on the small core. The center screen is the CrowPanel; I'm not using the two small I²C OLEDs on the board.
+
+[`prints-and-cuts.blend`](prints-and-cuts.blend) has the parts for both 3D printing and laser cutting. The [STL exports](prints/) and [parts photos](images/parts/) are also in the repo. I've started 3D printing. I am also mostly ready to laser cut. [`city-lift.blend`](city-lift.blend) is the prototype for the lift (that I've taken out of the current build).
 
 - **Display:** A [7-inch Elecrow CrowPanel ESP32 display](https://www.amazon.com/dp/B0F8NFFH29): the center display, it has an 800×480 capacitive touchscreen, a built-in ESP32-S3, USB-C serial, a USB cable and acrylic case.
 
@@ -108,11 +113,11 @@ The Oz64 is already running Linux on the main core and Arduino sketches on the s
 
 - **Day/night lighting:** I bought individually addressable RGB pixels and I'm going to put them under translucent 3D-printed diffusers in each section. Since they're RGB, the day can be warm and bright, sunset dusk orange, and night can be a dim blue. They come on a strip and are prewired to avoid soldering. I might need to use a 3.3 V-to-5 V data buffer for them, IDK yet.
 
-- **Player detection:** Magnets in printed player bases and Hall sensor modules beneath special spaces.
+- **Player detection:** Magnets in printed player bases and Hall sensor modules beneath special spaces. I've tested a sensor on its own, but it isn't wired into the game yet.
 
 - **Control and power:** The Arduino side can drive the motor driver inputs and read switches while the Linux side can manage game state and send commands between cores using the existing working setup. Motors and display will use a separate 5 V supply.
 
-- **Turn button:** Pass a big red momentary button around the table. I'm buying a battery-powered ESP32-C3 to read the switch and sends a packet to the Oz64 via WiFi if I can get that working, otherwise BLE.
+- **Turn button:** The big red momentary button works on its own. I ordered the battery pack I'd forgotten, and it's on the way. I still need to finish the ESP32-C3 code that sends presses to the game wirelessly.
 
 Parts:
 
@@ -134,9 +139,7 @@ Parts:
 
 - [x] **Oct 30:** Order prototype parts.
 - [x] **Nov 6:** Get the 7-inch display working with USB serial from the Oz64, read touchscreen input, and start the C++ game loop.
-- [ ] **Nov 13:** Make a paper board playable with basic rules. Test a Hall sensor on its own and demonstrate both existing OLEDs. Document the motor power plan and try the turn button, lighting, or a moving mechanism if I have time.
-- [ ] **Nov 18:** Complete the turn button chassis.
-- [ ] **Nov 22:** Prototype the ship and one city lift.
-- [ ] **Dec 6:** Integrate remaining motion if prototypes work. Make startup, homing, reset and shutdown reliable and secure wiring.
-- [ ] **Dec 8:** Integrate the physical turn button and Hall effect sensors into the game, with reactive spaces on the playable board.
-- [ ] **Dec 13:** Playtest, fix the most disruptive problems, and prepare my presentation.
+- [x] **By Dec 8:** Run the game on the Oz64 and the game screen on the CrowPanel. Test a Hall sensor on its own, get the red button working on its own, and start 3D printing.
+- [ ] **Next:** Finish the prints and laser-cut the parts. Put together a playable physical board; I haven't made the paper or canvas version yet.
+- [ ] **Next:** Integrate the Hall sensors, finish the turn-button code and test with the battery pack when it arrives, and implement enough gameplay for a playtest.
+- [ ] **Dec 13 target:** Playtest, fix the most disruptive problems, and prepare my presentation.
